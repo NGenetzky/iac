@@ -1,0 +1,13 @@
+[project]
+name = "iac-cloudflare"
+version = "0.1.0"
+description = "Verify public DNS for Cloudflare-managed zones against exported records"
+requires-python = ">=3.10"
+dependencies = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: test performs live DNS / HTTP lookups"]

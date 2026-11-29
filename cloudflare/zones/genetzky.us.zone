@@ -1,0 +1,47 @@
+;;
+;; Domain:     genetzky.us.
+;; Exported:   2026-11-13 01:17:44
+;;
+;; This file is intended for use for informational and archival
+;; purposes ONLY and MUST be edited before use on a production
+;; DNS server.  In particular, you must:
+;;   -- update the SOA record with the correct authoritative name server
+;;   -- update the SOA record with the contact e-mail address information
+;;   -- update the NS record(s) with the authoritative name servers for this domain.
+;;
+;; For further information, please consult the BIND documentation
+;; located on the following website:
+;;
+;; http://www.isc.org/
+;;
+;; And RFC 1035:
+;;
+;; http://www.ietf.org/rfc/rfc1035.txt
+;;
+;; Please note that we do NOT offer technical support for any use
+;; of this zone data, the BIND name server, or any other third-party
+;; DNS software.
+;;
+;; Use at your own risk.
+;; SOA Record
+genetzky.us	3600	IN	SOA	elmo.ns.cloudflare.com. dns.cloudflare.com. 2054619926 10000 2400 604800 3600
+
+;; NS Records
+genetzky.us.	86400	IN	NS	elmo.ns.cloudflare.com.
+genetzky.us.	86400	IN	NS	vera.ns.cloudflare.com.
+
+;; CNAME Records
+_domainconnect.genetzky.us.	1	IN	CNAME	_domainconnect.domains.squarespace.com. ; cf_tags=cf-proxied:true
+sites.genetzky.us.	1	IN	CNAME	ghs.googlehosted.com. ; cf_tags=cf-proxied:true
+www.genetzky.us.	1	IN	CNAME	ghs.googlehosted.com. ; cf_tags=cf-proxied:true
+
+;; MX Records
+genetzky.us.	1	IN	MX	21 route3.mx.cloudflare.net.
+genetzky.us.	1	IN	MX	5 route2.mx.cloudflare.net.
+genetzky.us.	1	IN	MX	12 route1.mx.cloudflare.net.
+
+;; TXT Records
+cf2024-1._domainkey.genetzky.us.	1	IN	TXT	"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78k" "m4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB"
+genetzky.us.	1	IN	TXT	"v=spf1 include:_spf.mx.cloudflare.net ~all"
+_gh-genetzky-e.genetzky.us.	1	IN	TXT	"3451b2ac92" ; https://github.com/enterprises/genetzky/domains/445983/verification_steps
+k1._domainkey.genetzky.us.	1	IN	TXT	"k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCxltbbj1BdZv+ypTFixi7wRuS8KYZiNTosk70ybiTFjZoWdsQ7xr0B7ho4za+OoVJtkSbqWL2UK5HwEV2K04xnPi/YJ7W6mNP+0wzvzkD20Dn0usknjXJLS30H14CyRp9AwG0fEoVg9YFdTynOhXbUqHMg" "JX/Y5YX1mRcCgJbS+QIDAQAB"
