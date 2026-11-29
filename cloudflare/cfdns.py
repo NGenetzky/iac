@@ -142,6 +142,14 @@ def txt_value(rdata: str) -> str:
     return "".join(part.strip('"') for part in _tokenize(rdata))
 
 
+def https_get(host: str, timeout: int = 15) -> tuple[bool, str]:
+    """GET https://host/ with certificate verification; follow redirects, fail on HTTP >= 400."""
+    cmd = ["curl", "-sS", "-f", "-L", "-o", "/dev/null", "--max-time", str(timeout),
+           "-w", "%{http_code} %{url_effective}", f"https://{host.rstrip('.')}/"]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return proc.returncode == 0, (proc.stdout + " " + proc.stderr).strip()
+
+
 @lru_cache(maxsize=1)
 def cloudflare_networks() -> tuple[ipaddress._BaseNetwork, ...]:
     nets = []

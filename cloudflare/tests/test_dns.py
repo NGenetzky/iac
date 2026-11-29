@@ -94,3 +94,16 @@ def test_netlify_resolves(record, dns_server):
     """NETLIFY-type records (Cloudflare integration) should resolve publicly."""
     answer = cfdns.dig(record.name, "A", dns_server) + cfdns.dig(record.name, "AAAA", dns_server)
     assert answer, f"{record.name} (-> {record.value}) does not resolve"
+
+
+WEB_HOSTS = sorted(
+    {r.name for r in ZONE_RECORDS if r.rtype in ("A", "AAAA", "CNAME") and not r.name.startswith("_")}
+    | {r.name for r in CSV_RECORDS if r.rtype == "NETLIFY"}
+)
+
+
+@pytest.mark.parametrize("host", WEB_HOSTS)
+def test_https(host):
+    """Website hosts serve HTTPS with a valid certificate and a non-error response."""
+    ok, detail = cfdns.https_get(host)
+    assert ok, detail

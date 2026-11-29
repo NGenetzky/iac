@@ -37,3 +37,4 @@ uv run pytest -v -k "mx or txt"                 # subset
 | CNAME/A/AAAA (DNS only) | The public answer matches the export. |
 | CNAME/A/AAAA (proxied) | The CNAME isn't exposed, and the name resolves only to [Cloudflare IPs](https://www.cloudflare.com/ips/). |
 | NETLIFY (CSV) | The name resolves publicly. |
+| Websites (CNAME/A/AAAA without a leading `_`, plus NETLIFY) | `curl https://<name>/` verifies the certificate, follows redirects, and gets a status below 400. |
