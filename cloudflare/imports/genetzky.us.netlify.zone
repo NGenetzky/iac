@@ -1,0 +1,9 @@
+;; Import via Cloudflare dashboard: DNS -> Records -> Import and Export -> Import DNS records.
+;; Recreates the NETLIFY integration records from zones/genetzky.us.netlify.csv as plain CNAMEs.
+;; DNS only (not proxied) so Netlify can provision TLS certificates.
+$ORIGIN genetzky.us.
+
+;; CNAME Records
+academic-oss-elc.genetzky.us.	3600	IN	CNAME	academic-oss-elc.netlify.app. ; cf_tags=cf-proxied:false
+academic.genetzky.us.	3600	IN	CNAME	ngenetzky-academic.netlify.app. ; cf_tags=cf-proxied:false
+resume.genetzky.us.	3600	IN	CNAME	ngenetzky-resume.netlify.app. ; cf_tags=cf-proxied:false

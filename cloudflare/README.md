@@ -8,6 +8,8 @@ tests use standard tools (`dig`, `curl`) and pytest.
 - `zones/<zone>.zone` – BIND export from Cloudflare (DNS → Records → Import and Export → Export).
 - `zones/<zone>.*.csv` – Dashboard CSV export (`name,ttl,type,value`). Used for
   records the BIND export leaves out, such as `NETLIFY` integration records.
+- `imports/` – BIND files you can upload under DNS → Records → Import and Export → Import.
+  `genetzky.us.netlify.zone` adds the Netlify subdomains as DNS-only CNAMEs.
 - `cfdns.py` – parses the exports and wraps `dig` and `curl`.
 - `tests/test_dns.py` – tests generated from every record in `zones/`.
 
