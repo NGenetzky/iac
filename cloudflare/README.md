@@ -38,5 +38,20 @@ uv run pytest -v -k "mx or txt"                 # subset
 | CNAME/A/AAAA (DNS only) | The public answer matches the export. |
 | CNAME/A/AAAA (proxied) | The CNAME isn't exposed, and the name resolves only to [Cloudflare IPs](https://www.cloudflare.com/ips/). |
 | NETLIFY (CSV) | The name resolves publicly. |
+| `_domainconnect` | Returns Cloudflare's Domain Connect TXT (`api.cloudflare.com/client/v4/dns/domainconnect`), with no CNAME overriding it. |
 | Websites (CNAME/A/AAAA without a leading `_`, plus NETLIFY) | `curl https://<name>/` verifies the certificate, follows redirects, and gets a status below 400. |
 | `urls.txt` | The same HTTPS check for each listed URL. |
+
+`tests/test_mail.py` checks mail setup:
+
+| Check | What it verifies |
+| --- | --- |
+| MX hosts | Each MX host resolves. |
+| STARTTLS | Each MX host accepts SMTP on port 25 and presents a valid certificate. Skipped if this network blocks outbound port 25, which most ISPs do. |
+| SPF | There is exactly one record, it ends in `-all` or `~all`, and it needs no more than 10 DNS lookups. |
+| DKIM | Each `*._domainkey` record holds a valid RSA key of at least 1024 bits. |
+| DMARC | `_dmarc.<domain>` has a single `v=DMARC1` record with a valid `p=` policy. |
+
+These tests can't prove that a message is actually delivered. To check that, send a test email to an
+address on the domain and look at the `Authentication-Results` header (`spf=pass`, `dkim=pass`,
+`dmarc=pass`).

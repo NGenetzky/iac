@@ -30,11 +30,6 @@ genetzky.us	3600	IN	SOA	elmo.ns.cloudflare.com. dns.cloudflare.com. 2054619926 1
 genetzky.us.	86400	IN	NS	elmo.ns.cloudflare.com.
 genetzky.us.	86400	IN	NS	vera.ns.cloudflare.com.
 
-;; CNAME Records
-_domainconnect.genetzky.us.	1	IN	CNAME	_domainconnect.domains.squarespace.com. ; cf_tags=cf-proxied:true
-sites.genetzky.us.	1	IN	CNAME	ghs.googlehosted.com. ; cf_tags=cf-proxied:true
-www.genetzky.us.	1	IN	CNAME	ghs.googlehosted.com. ; cf_tags=cf-proxied:true
-
 ;; MX Records
 genetzky.us.	1	IN	MX	21 route3.mx.cloudflare.net.
 genetzky.us.	1	IN	MX	5 route2.mx.cloudflare.net.

@@ -70,6 +70,17 @@ def test_txt(name, records, dns_server):
     assert got == expected
 
 
+CLOUDFLARE_DOMAINCONNECT = "api.cloudflare.com/client/v4/dns/domainconnect"
+
+
+@pytest.mark.parametrize("zone", sorted({r.name for r in ZONE_RECORDS if r.rtype == "SOA"}))
+def test_domainconnect(zone, dns_server):
+    """Domain Connect discovery points at Cloudflare (served automatically when no CNAME overrides it)."""
+    name = f"_domainconnect.{zone}"
+    assert cfdns.dig(name, "CNAME", dns_server) == [], "a CNAME overrides Cloudflare's Domain Connect TXT"
+    assert [cfdns.txt_value(t) for t in cfdns.dig(name, "TXT", dns_server)] == [CLOUDFLARE_DOMAINCONNECT]
+
+
 @pytest.mark.parametrize("record", _records(lambda r: r.rtype == "CNAME" and not r.proxied))
 def test_cname_dns_only(record, dns_server):
     assert _lower(cfdns.dig(record.name, "CNAME", dns_server)) == {record.value.lower()}
