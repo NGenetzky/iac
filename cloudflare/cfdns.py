@@ -142,12 +142,20 @@ def txt_value(rdata: str) -> str:
     return "".join(part.strip('"') for part in _tokenize(rdata))
 
 
-def https_get(host: str, timeout: int = 15) -> tuple[bool, str]:
-    """GET https://host/ with certificate verification; follow redirects, fail on HTTP >= 400."""
+def https_get(url: str, timeout: int = 15) -> tuple[bool, str]:
+    """GET url with certificate verification; follow redirects, fail on HTTP >= 400."""
+    if "://" not in url:
+        url = f"https://{url.rstrip('.')}/"
     cmd = ["curl", "-sS", "-f", "-L", "-o", "/dev/null", "--max-time", str(timeout),
-           "-w", "%{http_code} %{url_effective}", f"https://{host.rstrip('.')}/"]
+           "-w", "%{http_code} %{url_effective}", url]
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     return proc.returncode == 0, (proc.stdout + " " + proc.stderr).strip()
+
+
+def read_urls(path: Path) -> list[str]:
+    """Read one URL per line, ignoring blank lines and '#' comments."""
+    lines = (line.split("#", 1)[0].strip() for line in path.read_text().splitlines())
+    return [line for line in lines if line]
 
 
 @lru_cache(maxsize=1)

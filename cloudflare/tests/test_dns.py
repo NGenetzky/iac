@@ -107,3 +107,10 @@ def test_https(host):
     """Website hosts serve HTTPS with a valid certificate and a non-error response."""
     ok, detail = cfdns.https_get(host)
     assert ok, detail
+
+
+@pytest.mark.parametrize("url", cfdns.read_urls(cfdns.ZONES_DIR.parent / "urls.txt"))
+def test_url(url):
+    """Extra websites (e.g. GitHub Pages) listed in urls.txt serve HTTPS successfully."""
+    ok, detail = cfdns.https_get(url)
+    assert ok, detail

@@ -10,6 +10,7 @@ tests use standard tools (`dig`, `curl`) and pytest.
   records the BIND export leaves out, such as `NETLIFY` integration records.
 - `imports/` – BIND files you can upload under DNS → Records → Import and Export → Import.
   `genetzky.us.netlify.zone` adds the Netlify subdomains as DNS-only CNAMEs.
+- `urls.txt` – other URLs that must serve HTTPS, such as GitHub Pages sites.
 - `cfdns.py` – parses the exports and wraps `dig` and `curl`.
 - `tests/test_dns.py` – tests generated from every record in `zones/`.
 
@@ -38,3 +39,4 @@ uv run pytest -v -k "mx or txt"                 # subset
 | CNAME/A/AAAA (proxied) | The CNAME isn't exposed, and the name resolves only to [Cloudflare IPs](https://www.cloudflare.com/ips/). |
 | NETLIFY (CSV) | The name resolves publicly. |
 | Websites (CNAME/A/AAAA without a leading `_`, plus NETLIFY) | `curl https://<name>/` verifies the certificate, follows redirects, and gets a status below 400. |
+| `urls.txt` | The same HTTPS check for each listed URL. |
