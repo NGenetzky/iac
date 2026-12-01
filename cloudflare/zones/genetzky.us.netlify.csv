@@ -1,0 +1,4 @@
+name,ttl,type,value
+"academic-oss-elc.genetzky.us","3600","NETLIFY","academic-oss-elc.netlify.app"
+"academic.genetzky.us","3600","NETLIFY","ngenetzky-academic.netlify.app"
+"resume.genetzky.us","3600","NETLIFY","ngenetzky-resume.netlify.app"

@@ -1,0 +1,4 @@
+# Extra URLs that must serve HTTPS successfully (checked by tests/test_dns.py::test_url).
+# One per line; '#' starts a comment.
+https://ngenetzky.github.io/
+https://genetzky.github.io/   # needs repo genetzky/genetzky.github.io with Pages enabled
